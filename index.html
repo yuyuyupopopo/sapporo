@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>熊熊北海道特派任務！</title>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fa;--card:#fff;--ink:#14233a;--mute:#5b6b7e;--line:#dbe5ec;--pine:#2f5d50;--ember:#d9692a;--ice:#e4f0f7;--hero:#14233a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1824;--card:#16263a;--ink:#e8f0f6;--mute:#9fb0c1;--line:#26384f;--pine:#7cc4ae;--ember:#f08a4b;--ice:#1d3248;--hero:#0a121c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1824;--card:#16263a;--ink:#e8f0f6;--mute:#9fb0c1;--line:#26384f;--pine:#7cc4ae;--ember:#f08a4b;--ice:#1d3248;--hero:#0a121c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;margin:0}
+header{background:var(--hero);color:#f3f7fa;padding:20px 18px 16px;position:relative;overflow:hidden;background-image:radial-gradient(circle at 12% 30%,#ffffff55 0 2px,transparent 3px),radial-gradient(circle at 70% 20%,#ffffff44 0 2px,transparent 3px),radial-gradient(circle at 88% 70%,#ffffff55 0 3px,transparent 4px),radial-gradient(circle at 40% 80%,#ffffff33 0 2px,transparent 3px)}
+header h1{font-size:26px;font-weight:800;letter-spacing:.04em}
+header p{margin:4px 0 0;color:#b9cbdb;font-size:13px}
+header .bear{position:absolute;right:14px;top:12px;font-size:44px}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;text-align:center;font:inherit;line-height:1.25}
+.chip b{display:block;font-size:15px}.chip small{color:var(--mute);font-size:11px}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.chip[aria-pressed="true"] small{color:#e2f2ec}
+.dayhead{margin:2px 2px 12px}.dayhead h2{font-size:21px}.dayhead p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.tl{list-style:none;margin:0;padding:0 0 0 0}
+.tl li{display:grid;grid-template-columns:54px 1fr;gap:10px;position:relative;padding-bottom:12px}
+.tl li:before{content:"";position:absolute;left:62px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child:before{display:none}
+.tm{font-weight:700;font-size:14px;color:var(--ember);text-align:right;padding-top:12px;font-variant-numeric:tabular-nums}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-left:12px}
+.box h3{font-size:15.5px}.box p{margin:3px 0 0;color:var(--mute);font-size:13px}
+.maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.btn{display:inline-flex;align-items:center;gap:4px;background:var(--ice);color:var(--pine);text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:0;font-family:inherit;cursor:pointer}
+.btn.go:before{content:"📍"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.card h3{font-size:16px}.card p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px}
+.row span:last-child{color:var(--ember);font-weight:700;text-align:right;white-space:nowrap}
+.sec{font-size:18px;margin:16px 2px 8px}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+label.ck:last-child{border:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin-top:1px;flex:0 0 auto}
+.tot{background:var(--pine);color:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
+.tot b{font-family:"Noto Serif TC",serif;font-size:24px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:11.5px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px}
+nav button span{font-size:21px;line-height:1.1}
+nav button[aria-current="page"]{color:var(--pine);font-weight:700;background:var(--ice)}
+.note{font-size:12.5px;color:var(--mute);margin:8px 2px}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+:root:root:root{--bg:#FFFCF6;--card:#FFFCF6;--ink:#3E3A39;--mute:#6b6360;--line:#3E3A39;--pine:#3E3A39;--ember:#3E3A39;--ice:#A8D3E6;--hero:#F6D27A;color-scheme:light}
+body{font-family:'Huninn','PingFang TC','Noto Sans TC',sans-serif;background:#FFFCF6;color:#3E3A39}
+h1,h2,h3{font-family:'Huninn','PingFang TC',sans-serif}
+.bear{display:none}
+header{background:#F6D27A;color:#3E3A39;background-image:none;border-bottom:3px solid #3E3A39;border-radius:0 0 28px 28px;padding:18px 16px 0}
+header h1{font-size:25px;font-weight:400}header p{color:#3E3A39}
+.scene{display:block;width:100%;max-width:420px;margin:6px auto 0}
+.scene *,.ill *,.cake *{stroke:#3E3A39;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.scene .n{stroke:none}
+.dayhead{overflow:hidden}.ill{float:right;width:68px;height:44px}
+.chip{border:3px solid #3E3A39;border-radius:18px;background:#FFFCF6;color:#3E3A39}
+.chip[aria-pressed='true']{background:#F2A497;border-color:#3E3A39}
+.chip small,.chip[aria-pressed='true'] small{color:#3E3A39}
+.tm{background:#F6D27A;border:3px solid #3E3A39;border-radius:14px;padding:2px 0;text-align:center;align-self:start;margin-top:8px;color:#3E3A39;font-size:13px}
+.tl li:before{left:27px;top:38px;width:3px;background:#3E3A39}
+.box,.card{background:#FFFCF6;border:3px solid #3E3A39;border-radius:22px}
+.box p,.card p{color:#6b6360}
+.btn{background:#A8D3E6;color:#3E3A39;border:3px solid #3E3A39;padding:4px 11px}
+.row span:last-child{color:#3E3A39}
+nav{background:#FFFCF6;border-top:3px solid #3E3A39;border-radius:24px 24px 0 0}
+nav button{color:#3E3A39;border:3px solid transparent}
+nav button[aria-current='page']{background:#B9DAA5;border-color:#3E3A39;color:#3E3A39}
+input[type=checkbox]{accent-color:#F2A497}
+label.ck{border-bottom:2px dashed #3E3A39}
+.ck a,.cl a{color:#3E3A39;font-weight:700;text-decoration-thickness:3px;text-decoration-color:#F2A497}
+.sl{margin-top:10px}.sr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:7px 0;border-top:2px dashed #3E3A39}
+.fb{background:#B9DAA5;border:3px solid #3E3A39;border-radius:10px;padding:0 7px;font-size:12px}
+.sn{color:#3E3A39;font-weight:700;text-decoration-thickness:3px;text-decoration-color:#A8D3E6}
+.sr small{color:#6b6360;font-size:12.5px}
+.box.party{background:#F6D27A;position:relative;padding-right:76px}
+.cake{position:absolute;right:10px;top:8px;width:56px;height:56px}
+.cl{margin:6px 0 0;padding-left:20px;font-size:14px}.cl li{margin:5px 0}
+.card.warn{background:#F2A497}
+h3.rm{margin-top:12px;font-size:14.5px}
+:focus-visible{outline:3px solid #F2A497}
+</style>
+</head>
+<body>
+<header><span class="bear" aria-hidden="true">🐻‍❄️</span><h1>熊熊北海道特派任務！</h1><p>12/4（五）– 12/9（三）　旭川・美瑛・札幌・小樽</p><svg class='scene' viewBox='0 0 360 120' aria-hidden='true'><path d='M0 102 Q90 82 180 100 T360 94 V120 H0Z' fill='#fff'/><rect x='22' y='52' width='38' height='50' rx='4' fill='#F6D27A'/><path d='M17 54 L41 26 L65 54Z' fill='#F2A497'/><circle cx='41' cy='68' r='8' fill='#FFFCF6'/><path d='M41 68v-5M41 68h4' fill='none'/><path d='M300 30 L278 62 H289 L270 92 H330 L311 62 H322Z' fill='#B9DAA5'/><circle cx='300' cy='26' r='5' fill='#F6D27A'/><circle cx='148' cy='66' r='14' fill='#A8D3E6'/><circle class='n' cx='148' cy='66' r='6' fill='#F2A497'/><circle cx='192' cy='66' r='14' fill='#A8D3E6'/><circle class='n' cx='192' cy='66' r='6' fill='#F2A497'/><circle cx='170' cy='80' r='26' fill='#A8D3E6'/><circle class='n' cx='160' cy='78' r='3' fill='#3E3A39'/><circle class='n' cx='180' cy='78' r='3' fill='#3E3A39'/><ellipse cx='170' cy='88' rx='7' ry='5' fill='#3E3A39'/><path d='M146 62 Q170 12 194 62Z' fill='#F2A497'/><rect x='144' y='58' width='52' height='10' rx='5' fill='#FFFCF6'/><circle cx='176' cy='24' r='6' fill='#FFFCF6'/><circle class='n' cx='96' cy='22' r='3' fill='#fff'/><circle class='n' cx='122' cy='44' r='3' fill='#fff'/><circle class='n' cx='236' cy='30' r='3' fill='#fff'/><circle class='n' cx='254' cy='62' r='3' fill='#fff'/><circle class='n' cx='340' cy='46' r='3' fill='#fff'/></svg></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var D="https://www.google.com/maps/dir/?api=1&destination=";
+var S="https://maps.app.goo.gl/";
+var days=[
+{n:"D1",d:"12/4 五",t:"飛行＋旭川",s:"日出 06:48｜日落 15:55",i:[
+["03:00","桃園機場集合、託運","行李限 20KG"],
+["05:55","FD242 TPE → CTS","10:40 抵達，飛行約 4 小時 45 分"],
+["11:40","機場放風 2 小時","午餐與逛街，點店名查詢",[["機場商店 LIST","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/buy/"],["新千歲機場","New Chitose Airport"]],[["1F","LAWSON","","https://maps.app.goo.gl/oF56fdPnGHpdSfvY9"],["2F","UNIQLO","","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/242/"],["2F","札幌魚河岸 五十七番壽司","一貫 ¥400–¥800","https://tabelog.com/tw/hokkaido/A0107/A010701/1062666/"],["2F","Milk Stand 小農牛奶","","https://share.google/Kq3gAihudoo0vGVN5"],["2F","四葉冰淇淋","","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/78/"],["2F","Snaffle’s 起司蛋糕","","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/76/"],["3F","漢堡排","要交代全熟","https://tabelog.com/tw/hokkaido/A0107/A010701/1034588/dtlrvwlst/"]]],
+["14:00","公司包車前往 Y’s Hotel","車程約 2.5 小時，16:30 抵達"],
+["16:30","入住 Y’s Hotel 旭川站前","〒070-0030 旭川市宮下通9丁目2-17",[["Y’s Hotel",S+"aGGRNjweseYPFB9T6"]]],
+["17:00","AEON／Workman 買防水防滑鞋","Blue Ceretta（AEON 2F，一樓特賣會到 17:00）、ABC MART 到 21:00（約 NTD 1000 up）、米奇鞋店到 19:00（約 NTD 1000 up）、Workman 到 20:00（約 NTD 500–700）",[["AEON",S+"iRpSqrsCKR8kJdvXA"],["Blue Ceretta",S+"NHgFctzg6QuTMo138"],["米奇鞋店",S+"9nTrCwFc5dDQLSNB8"],["Workman",S+"8cfHkXc71UBH5cju6"]]],
+["19:00","晚餐","KINGBEAR 湯咖哩 22:00｜川井泉豬排 20:30｜天売居酒屋 23:00｜和菜居酒屋 22:30",[["KINGBEAR",S+"iaJ55FNoBWCx68GVA"],["川井泉",S+"T3EFT8EhtAviwewT7"],["天売",S+"ivvLt6iAkdUMxw3t8"],["おりべ",S+"WZsMTk7eWowvyu1N9"]]],
+["晚餐後","飯店附近便利商店","Seicomart、LAWSON、7-Eleven",[["Seicomart",S+"Lec4UziGRRpLKEhNA"],["LAWSON",S+"r8XVRUUBGJVRCVN38"],["7-Eleven",S+"tqx2NNbqc9KDtiY4A"]]]]},
+{n:"D2",d:"12/5 六",t:"瀑布換房日",s:"日出 06:49｜日落 15:55",i:[
+["08:00","早餐、退房"],
+["10:30","旭川拉麵村 午餐","約 ¥1,000–1,500，多數店 11:00 開；也可選 Beef Impact 牛排",[["拉麵村","Asahikawa Ramen Village"],["Beef Impact",S+"ULL177YhYfNdX37L8"]]],
+["12:30","白鬚瀑布","車程約 50 分",[["白鬚瀑布","Shirahige Waterfall Biei"]]],
+["14:15","美瑛 白金青池","冬季白天為結冰雪景",[["青池","Blue Pond Biei"]]],
+["15:30","包車前往札幌","約 2.5 小時，夜間行車"],
+["18:15","入住 APA HOTEL & RESORT SAPPORO","2 Chome-1 Kawazoe 4 Jo, Minami Ward",[["APA",S+"DWYN9V5csqoaWqj66"]]],
+["19:00","晚餐：札幌螃蟹家總店","",[["螃蟹家","Sapporo Kani Honke Head Store"]]],
+["晚餐後","北海超市、MUJI、Family Mart","北海超市和 MUJI 20:00 打烊，晚餐後已關門，想逛要入住後先去",[["北海超市",S+"5Hfe6tkR3yxm8ePQ7"],["MUJI",S+"oqoiJHUmuz5TYgCf9"],["Family Mart",S+"mfYftZoE9orUKiX37"]]]]},
+{n:"D3",d:"12/6 日",t:"滑雪小樽日",s:"日出 06:50｜日落 15:59",i:[
+["08:00","早餐、退房（APA）"],
+["09:00","包車前往 F VILLAGE","約 40–60 分（待確認）"],
+["10:00","F VILLAGE Snow Park 滑雪","園區餐廳清單可參考",[["F VILLAGE","Hokkaido Ball Park F Village"],["餐廳 LIST","https://zh-tw.www.hkdballpark.com/enjoy/plan/eat/"]]],
+["12:45","免稅店","哪一間未定"],
+["13:30","午餐自理"],
+["15:00","小樽車遊","日落 15:59，建議先逛室內",[["北一硝子館","Kitaichi Glass Otaru"],["音樂盒博物館","Otaru Music Box Museum"],["銀之鐘","Ginnokane Otaru"]]],
+["18:30","晚餐：螃蟹和牛吃到飽","店名未定"],
+["20:45","聖代時光：小噗生日大派對","薄野喫茶 02:00 打烊｜SABO 01:00 打烊｜週二公休，D3 週日有開",[["薄野喫茶",S+"FnAcPVBoGHmty5Jc7"],["SABO",S+"PCSKkfo5dMuJPbXA9"]]],
+["之後","入住 Hotel Classe Stay Sapporo","超市 MY BASKET 23:00 打烊",[["Classe Stay",S+"tcydiDvZC3Kdif4K8"],["MY BASKET",S+"2tDNEtBqpRgKpwmn7"],["Seicomart",S+"aTtpE9sNapJnUpXq5"],["7-Eleven",S+"L5dWSa7cUi567Bkw6"],["LAWSON",S+"eE6QLyfowKsAHUmX8"]]]]},
+{n:"D4",d:"12/7 一",t:"札幌自由日",s:"日出 06:52｜日落 15:59",i:[
+["08:00","早餐"],
+["09:30","北海道神宮","地鐵約 ¥260、25–30 分；Uber 約 ¥1,500–2,000、10–15 分。備註：神宮茶屋 福餅",[["神宮","Hokkaido Jingu"],["神宮茶屋 福餅",S+"mpHfPoh3BrgPZauJ6"]]],
+["12:00","午餐：漢堡排或湯咖哩","湯咖哩選 SAMA 或 Picante；餐後可去宮越屋珈琲",[["bit better","bit better hamburg Sapporo"],["SAMA",S+"TUPwJR8p6AtNqnvm6"],["Picante",S+"TDZ4yK6ZTdWw1eUW6"],["宮越屋珈琲",S+"eQH19p8Lm4CLxyKLA"]]],
+["13:30","聖誕市集＋大通公園","",[["大通公園","Odori Park Sapporo Christmas Market"]]],
+["15:30","札幌電視塔看日落","表上日落 15:59，建議 15:30 前上塔",[["電視塔","Sapporo TV Tower"]]],
+["16:30","狸小路＆PARCO（4 丁目）","Beams、UT 做熊衣服、根室花丸、inZONE、FreshAir 黑膠（週二、三公休）",[["狸小路","Tanukikoji Shopping Street"],["PARCO","Sapporo PARCO"],["inZONE",S+"vqfh95ipnVNka1Mq6"],["FreshAir 黑膠",S+"7vyWqnswvfwZdnvf9"]]],
+["19:30","晚餐：GOSUKE 和牛壽喜燒（已訂位）","",[["GOSUKE","GOSUKE Sukiyaki Sapporo"]]],["晚餐後","飯店附近便利商店","MY BASKET 超市 23:00 打烊；Seicomart 比較遠",[["MY BASKET",S+"2tDNEtBqpRgKpwmn7"],["Seicomart",S+"aTtpE9sNapJnUpXq5"],["LAWSON",S+"eE6QLyfowKsAHUmX8"],["7-Eleven",S+"L5dWSa7cUi567Bkw6"]]]]},
+{n:"D5",d:"12/8 二",t:"野口勇日",s:"日出 06:53｜日落 15:59",i:[
+["08:00","早餐"],
+["09:00","前往莫埃來沼公園","地鐵＋巴士約 ¥500–600、50–60 分；Uber 約 ¥3,000–3,800、25–30 分"],
+["10:00","莫埃來沼公園＋玻璃金字塔","野口勇商品多半缺貨",[["公園","Moerenuma Park"],["玻璃金字塔","Moerenuma Park Glass Pyramid"]]],
+["14:30","札幌車站＋地下街","根室花丸、茅乃舍、FREAK’S STORE、北海道四季名產店",[["札幌車站","Sapporo Station Stellar Place"]]],
+["17:00","聖誕市集"],
+["18:00","晚餐：根室花丸（車站店或狸小路店）","",[["車站店","Nemuro Hanamaru Sapporo Station"],["狸小路店",S+"1s2gJrWQXj1BC4MR8"]]],
+["20:00","Modern Jazz Jamaica","營業到 23:30",[["Jamaica",S+"JkmmcdvHaMSi7Lse8"]]]]},
+{n:"D6",d:"12/9 三",t:"飛奔日",s:"日出 06:54｜日落 15:59",i:[
+["07:30","起床、打包","行李 20KG 上限，伴手禮預留空間"],
+["08:00","早餐、退房"],
+["待定","公司包車前往新千歲機場","約 50–60 分，出發時間待公司確認"],
+["11:00","報到、託運、午餐"],
+["14:00","FD243 CTS → TPE","17:55 抵達（表上時間）"]]}];
+var trans=[
+["D1","新千歲機場 → 旭川","公司包車","含在公司行程","約 2.5 小時"],
+["D1","AEON → Workman","叫車","約 NTD 300","約 10 分"],
+["D2","旭川 → 白鬚瀑布 → 青池","公司包車","含在公司行程","約 50 分"],
+["D2","美瑛 → 札幌","公司包車","含在公司行程","約 2.5 小時"],
+["D3","APA → F VILLAGE → 小樽 → 札幌","公司包車","含在公司行程","40–60 分起"],
+["D4","Classe Stay → 北海道神宮（地鐵）","南北線轉東西線","約 ¥260","25–30 分＋步行 15 分"],
+["D4","Classe Stay → 北海道神宮（Uber）","計程車派車","約 ¥1,500–2,000","10–15 分"],
+["D5","Classe Stay → 莫埃來沼（地鐵＋巴士）","南北線轉東豐線，再轉巴士","約 ¥500–600","50–60 分"],
+["D5","Classe Stay → 莫埃來沼（Uber）","計程車派車","約 ¥3,000–3,800","25–30 分"],
+["D6","Classe Stay → 新千歲機場","公司包車","含在公司行程","約 50–60 分"]];
+var hotels=[
+["D1　12/4（1 晚）","Y’s Hotel 旭川站前","〒070-0030 北海道旭川市宮下通9丁目2-17",S+"aGGRNjweseYPFB9T6"],
+["D2　12/5（1 晚）","APA HOTEL & RESORT SAPPORO","2 Chome-1 Kawazoe 4 Jo, Minami Ward, Sapporo, Hokkaido 005-0804（離大通約 7–8 公里）",S+"DWYN9V5csqoaWqj66"],
+["D3–D5　12/6–12/8（3 晚）","Hotel Classe Stay Sapporo","〒064-0808 北海道札幌市中央區南8條西2丁目5-90",S+"tcydiDvZC3Kdif4K8"]];
+var pack0=[
+["證件與錢",["護照（效期 6 個月以上）","Visit Japan Web QR","機票、訂房憑證、保險單","信用卡（JCB 最好帶）、日圓現鈔"]],
+["衣物",["發熱衣、毛衣","羽絨外套、防水外層","手套、帽子、圍巾、厚襪"]],
+["鞋與滑雪",["防水防滑雪鞋（D1 在旭川買）","滑雪手套、護目鏡、備用襪、替換衣物"]],
+["電子與日用",["手機、充電線、eSIM／分享器","行動電源（隨身，不可託運）","暖暖包、保濕、護唇、個人藥品","折疊購物袋、口罩"]],
+["託運",["行李上限 20KG，伴手禮預留空間"]]];
+var info=["網路：eSIM、實體 SIM 或分享器擇一，出發前設定好","換匯：台灣銀行日圓現鈔＋信用卡，也可用 Suica／ICOCA","保險：旅平險、海外醫療、旅遊不便險","JCB 優惠：札幌三越、丸井今井（札幌本店大通館、函館店）；需先註冊 JCB 會員、綁卡、登錄活動；滿 ¥50,000 回饋 20%，上限 ¥10,000","緊急電話：警察 110，救護／消防 119"];
+var bud=[["D4 神宮往返","520","4000"],["D5 莫埃來沼往返","1000","7600"],["市區地鐵（約 4 趟）","840","1520"]];
+var tab="d",day=0,app=document.getElementById("app"),nav=document.getElementById("nav");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var ub=`https://card.ubot.com.tw/eCard/activity_login/register_activity.aspx`,fb=`https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307`;
+function A(u,t){return `<a href='${u}' target='_blank' rel='noopener'>${t}</a>`}
+function lst(a){return a?`<div class='sl'>`+a.map(function(s){return `<div class='sr'><span class='fb'>${s[0]}</span><a class='sn' target='_blank' rel='noopener' href='${s[3]}'>${esc(s[1])}</a>`+(s[2]?`<small>${esc(s[2])}</small>`:``)+`</div>`}).join(``)+`</div>`:``}
+var cake=`<svg class='cake' viewBox='0 0 56 56' aria-hidden='true'><path d='M12 24 H44 L38 52 H18Z' fill='#fff'/><circle cx='20' cy='20' r='8' fill='#F2A497'/><circle cx='34' cy='20' r='8' fill='#B9DAA5'/><circle cx='27' cy='12' r='4' fill='#A8D3E6'/><path d='M27 2 V6' fill='none'/></svg>`;
+var ill=[`<svg class='ill' viewBox='0 0 64 40' aria-hidden='true'><path d='M6 26 L46 20 Q60 20 60 25 Q60 30 46 30 L6 30Z' fill='#fff'/><path d='M26 24 L20 6 H30 L40 22Z' fill='#F2A497'/><path d='M6 26 L2 14 H10 L16 26Z' fill='#F6D27A'/></svg>`,`<svg class='ill' viewBox='0 0 64 40' aria-hidden='true'><circle cx='52' cy='9' r='6' fill='#F6D27A'/><path d='M2 38 L22 10 L34 26 L44 14 L62 38Z' fill='#B9DAA5'/><path d='M22 10 L16 19 L22 17 L28 19Z' fill='#fff'/></svg>`,`<svg class='ill' viewBox='0 0 64 40' aria-hidden='true'><circle cx='32' cy='30' r='9' fill='#fff'/><circle cx='32' cy='14' r='7' fill='#fff'/><path d='M27 9 L32 1 L37 9Z' fill='#F2A497'/></svg>`,`<svg class='ill' viewBox='0 0 64 40' aria-hidden='true'><path d='M32 2 L25 38 H39Z' fill='#F2A497'/><rect x='23' y='14' width='18' height='7' rx='3' fill='#F6D27A'/></svg>`,`<svg class='ill' viewBox='0 0 64 40' aria-hidden='true'><path d='M8 38 L32 6 L56 38Z' fill='#A8D3E6'/><path d='M32 6 V38 M20 22 H44' fill='none'/></svg>`];
+ill.push(ill[0]);
+var pack=[[`證件、錢與電子設備`,[`護照`,`漫遊申請`,[`Visit Japan Web 登入與 QR Code 離線截圖`,`https://www.vjw.digital.go.jp/`],`日圓現鈔`,`信用卡`,`行動電源（不可託運）`,`充電線`,`充電頭／轉接頭`]],[`隨身包`,[`糧食`,`水瓶`,`暖暖包`,`口罩`,`購物袋`,`折疊傘`,`隨身面紙`,`濕紙巾`,`護手霜`,`護唇膏`]],[`衣物`,[`發熱衣`,`發熱褲`,`毛衣`,`羽絨衣`,`長褲`,`拖鞋`,`襪子`,`毛帽`,`圍巾`,`手套`]],[`保養日用`,[`夾鏈袋＆保冷袋`,`吹風機`,`腸胃藥、感冒／喉嚨舒緩備藥、OK 繃`,`化妝品`,`保濕精華`,`保濕乳霜`,`牙刷與牙膏`,`洗面乳`,`卸妝`,`沐浴乳`,`洗髮精`,`潤髮乳`,`免沖洗護髮`,`髮油`,`梳子`,`衛生棉或護墊`]]];
+var AD=`適用：7-11、全家、LAWSON、唐吉訶德、Bic Camera、Yodobashi、三越、高島屋、永旺 AEON`;
+var cards=[[`❗ 重要備注！iPhone 結帳必看`,[`結帳時請說「Credit Card（クレジットカード）」或「Touch 感應（タッチ決済）」，直接用 iPhone 感應刷卡機。`,`❌ 千萬不要說「QUICPay」：2026 年官方規定 Apple Pay 加碼活動「不適用 QUICPay 交易」。`]],[`🔶 JCB 優惠`,[`札幌三越、丸井今井（札幌本店大通館、函館店）`,`滿 ¥50,000 回饋 20%，上限 ¥10,000。`]],[`🐟 魚的卡`,[`札幌三越／丸井今井滿 ¥50,000 ➔ 刷吉鶴`,`指定店家（> NT$100）➔ 吉鶴綁 Google Pay（5%）<br>`+AD,`單筆滿 NT$1,000 ➔ 富邦 J（6% 要登錄；保底 3%）`,`所有實體店家 1 ➔ 玉山 Unicard（4.5%，要滿 NT$15,000，切「UP選」）`,`所有實體店家 2 ➔ CUBE 或台新（均 3.3%）`],[`12/4：CUBE「趣旅行」／台新「玩旅刷」／玉山「UP選」`,`12/15：登錄吉鶴卡 `+A(ub,`登錄頁`),`12/20 16:00：搶登錄富邦 J 卡 6%。App【Fubon+台北富邦行動銀行】註冊／登錄會員後，點【優惠】>>【活動登錄】；或 `+A(fb,`網銀登錄`)]],[`🔶 REN 的卡`,[`札幌三越／丸井今井 ➔ 刷魚的吉鶴`,`日本超商（7-11／全家／LAWSON）➔ 吉鶴卡（7%）`,`所有實體店家 1 ➔ uniopen（8%，上限 NT$6,250）`,`所有實體店家 2 ➔ 大戶卡（4.5%，上限 NT$16,000）`,`所有實體店家 3 ➔ 吉鶴卡（4%，上限 NT$40,000）`],[`12/1：登錄吉鶴卡 `+A(ub,`登錄頁`)]],[`🔶 PO 的卡`,[`札幌三越／丸井今井 ➔ 刷魚的吉鶴`,`指定店家（單筆滿 NT$100）➔ 吉鶴綁 Apple Pay（5%），要登錄！<br>`+AD,`單筆滿 NT$1,000 ➔ 富邦 J（6% 要搶登錄！沒搶是 3%）`,`所有實體店家 1 ➔ 中信 uniopen（8%，上限 NT$6,250）`,`所有實體店家 2 ➔ 台新玫瑰卡（3.3% 無上限）`],[`出發前：台新玫瑰卡切換「玩旅刷」`,`12/20 16:00：搶登錄富邦 J 卡（6%），步驟同上 `+A(fb,`網銀登錄`),`登錄吉鶴卡：`+A(ub,`登錄頁`)]],[`❌ 出國不用帶這兩張`,[`聯邦幸福 M 卡：留著台灣訂房／買機票刷（指定旅遊 6%，上限 NT$5,000），日本當地刷輸台新。`,`匯豐匯鑽卡：日本實體店面只有 1%（倒賠手續費），直接放家裡。`]]];
+function li(t){return `<li>${t}</li>`}
+function vCard(){return `<h2 class='sec'>信用卡優惠參考</h2>`+cards.map(function(c,i){return `<div class='card${i===0?' warn':''}'><h3>${c[0]}</h3><ul class='cl'>${c[1].map(li).join(``)}</ul>`+(c[2]?`<h3 class='rm'>⏰ 設定與登錄提醒</h3><ul class='cl'>${c[2].map(li).join(``)}</ul>`:``)+`</div>`}).join(``)}
+function href(q){return q.indexOf("http")===0?q:D+encodeURIComponent(q)}
+function maps(a){return a?'<div class="maps">'+a.map(function(m){return '<a class="btn go" target="_blank" rel="noopener" href="'+href(m[1])+'">'+esc(m[0])+'</a>'}).join("")+'</div>':""}
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function vDay(){var x=days[day];return '<div class="chips">'+days.map(function(d,i){return '<button class="chip" data-d="'+i+'" aria-pressed="'+(i===day)+'"><b>'+d.n+'</b><small>'+d.d+'</small></button>'}).join("")+'</div><div class="dayhead">'+ill[day]+'<h2>'+x.n+"　"+x.t+'</h2><p>'+x.d+"　"+x.s+'</p></div><ul class="tl">'+x.i.map(function(r){var pt=r[1].indexOf('小噗')>=0;return '<li><div class="tm">'+r[0]+'</div><div class="box'+(pt?' party':'')+'">'+(pt?cake:'')+'<h3>'+esc(r[1])+'</h3>'+(r[2]?'<p>'+esc(r[2])+'</p>':'')+maps(r[3])+lst(r[4])+'</div></li>'}).join("")+'</ul>'}
+function vTrans(){return '<h2 class="sec">交通</h2>'+trans.map(function(r){return '<div class="card"><h3>'+r[0]+"　"+esc(r[1])+'</h3><p>'+r[2]+'</p><div class="row"><span>'+r[4]+'</span><span>'+r[3]+'</span></div></div>'}).join("")+'<p class="note">車資為約略值，出發前請用官方資訊核對。</p>'}
+function vHotel(){return '<h2 class="sec">住宿</h2>'+hotels.map(function(h,i){return '<div class="card"><p>'+h[0]+'</p><h3>'+h[1]+'</h3><p>'+esc(h[2])+'</p><div class="maps"><a class="btn go" target="_blank" rel="noopener" href="'+h[3]+'">導航</a><button class="btn" data-c="'+i+'">複製地址</button></div></div>'}).join("")+'<p class="note">check-in／check-out 時間、訂房編號、早餐是否含：待補。</p>'}
+function vPack(){var n=0;return '<h2 class="sec">行李清單</h2>'+pack.map(function(g,gi){return '<div class="card"><h3>'+g[0]+'</h3>'+g[1].map(function(t,ti){var k="p"+gi+"_"+ti;return '<label class="ck"><input type="checkbox" data-k="'+k+'"'+(ld(k)==="1"?" checked":"")+'><span>'+(t.push?'<a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a>':t)+'</span></label>'}).join("")+'</div>'}).join("")}
+function vBud(){var lo=0,hi=0;bud.forEach(function(b){lo+=+b[1];hi+=+b[2]});return '<h2 class="sec">預算估算</h2><div class="tot"><div>自由行交通（日圓）</div><b>¥'+lo.toLocaleString()+" – ¥"+hi.toLocaleString()+'</b></div>'+bud.map(function(b){return '<div class="card"><h3>'+b[0]+'</h3><div class="row"><span>低：地鐵／巴士，高：Uber</span><span>¥'+(+b[1]).toLocaleString()+"–"+(+b[2]).toLocaleString()+'</span></div></div>'}).join("")+'<div class="card"><h3>防水防滑雪鞋</h3><div class="row"><span>Workman 到 ABC MART</span><span>NTD 500–4,000</span></div></div><p class="note">機票、包車、住宿、餐飲尚未提供金額，之後補上會一起加總。</p>'}
+function draw(){var v={d:vDay,t:vTrans,h:vHotel,p:vPack,b:vCard}[tab]();app.innerHTML=v;
+nav.innerHTML=[["d","📅","行程"],["t","🚆","交通"],["h","🏨","住宿"],["p","🎒","行李"],["b","💳","信用卡"]].map(function(x){return '<button data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':"")+'><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-t],[data-d],[data-c]");if(!b)return;
+if(b.dataset.t){tab=b.dataset.t;draw();window.scrollTo(0,0)}
+else if(b.dataset.d){day=+b.dataset.d;draw();window.scrollTo(0,0)}
+else{var a=hotels[+b.dataset.c][2];try{navigator.clipboard.writeText(a);b.textContent="已複製"}catch(x){b.textContent="請長按選取地址"}}});
+document.addEventListener("change",function(e){if(e.target.dataset.k)sv(e.target.dataset.k,e.target.checked?"1":"0")});
+draw();
+</script>
+</body>
+</html>
