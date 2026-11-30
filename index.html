@@ -85,6 +85,7 @@ label.ck{border-bottom:2px dashed #3E3A39}
 .cl{margin:6px 0 0;padding-left:20px;font-size:14px}.cl li{margin:5px 0}
 .card.warn{background:#F2A497}
 h3.rm{margin-top:12px;font-size:14.5px}
+.dt summary{display:inline-block;list-style:none;cursor:pointer;margin-top:10px;padding:6px 14px;border:3px solid #3E3A39;border-radius:999px;background:#F6D27A;font-weight:700;font-size:14px}.dt summary::-webkit-details-marker{display:none}.dt[open] summary{background:#F2A497}.dt .fb{white-space:nowrap}
 :focus-visible{outline:3px solid #F2A497}
 </style>
 </head>
@@ -102,7 +103,7 @@ var days=[
 ["11:40","機場放風 2 小時","午餐與逛街，點店名查詢",[["機場商店 LIST","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/buy/"],["新千歲機場","New Chitose Airport"]],[["1F","LAWSON","","https://maps.app.goo.gl/oF56fdPnGHpdSfvY9"],["2F","UNIQLO","","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/242/"],["2F","札幌魚河岸 五十七番壽司","一貫 ¥400–¥800","https://tabelog.com/tw/hokkaido/A0107/A010701/1062666/"],["2F","Milk Stand 小農牛奶","","https://share.google/Kq3gAihudoo0vGVN5"],["2F","四葉冰淇淋","","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/78/"],["2F","Snaffle’s 起司蛋糕","","https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/76/"],["3F","漢堡排","要交代全熟","https://tabelog.com/tw/hokkaido/A0107/A010701/1034588/dtlrvwlst/"]]],
 ["14:00","公司包車前往 Y’s Hotel","車程約 2.5 小時，16:30 抵達"],
 ["16:30","入住 Y’s Hotel 旭川站前","〒070-0030 旭川市宮下通9丁目2-17",[["Y’s Hotel",S+"aGGRNjweseYPFB9T6"]]],
-["17:00","AEON／Workman 買防水防滑鞋","Blue Ceretta（AEON 2F，一樓特賣會到 17:00）、ABC MART 到 21:00（約 NTD 1000 up）、米奇鞋店到 19:00（約 NTD 1000 up）、Workman 到 20:00（約 NTD 500–700）",[["AEON",S+"iRpSqrsCKR8kJdvXA"],["Blue Ceretta",S+"NHgFctzg6QuTMo138"],["米奇鞋店",S+"9nTrCwFc5dDQLSNB8"],["Workman",S+"8cfHkXc71UBH5cju6"]]],
+["17:00","AEON／Workman 買防水防滑鞋","點開下方「點我看店家」，查詢營業時間和價位",[["AEON 商店 LIST","https://tw.aeonmall.global/mall/aroundasahikawastation/shops-entertainment"],["AEON 地圖",S+"iRpSqrsCKR8kJdvXA"]],[["AEON 2F","Blue Ceretta 靴子店","米奇鞋店分店；12/4 一樓特賣會到 17:00",S+"NHgFctzg6QuTMo138"],["AEON 2F","ABC MART","到 21:00，約 NTD 1000 up","https://search.rakuten.co.jp/search/mall/%E9%9B%AA/-/tg5002044/?s=2&sid=284242"],["步行 15 分","米奇鞋店","到 19:00，約 NTD 1000 up（AEON 步行 600 m）",S+"9nTrCwFc5dDQLSNB8"],["叫車 10 分","Workman 雪靴","到 20:00，約 NTD 500–700（從 AEON 叫車約 NTD 300）",S+"8cfHkXc71UBH5cju6"],["AEON","MUJI 無印良品","營業到 21:00","https://tw.aeonmall.global/mall/aroundasahikawastation/shops-entertainment"],["AEON","Loft","營業到 21:00","https://tw.aeonmall.global/mall/aroundasahikawastation/shops-entertainment"]],"👟 點我看店家（靴店、MUJI、Loft）"],
 ["19:00","晚餐","KINGBEAR 湯咖哩 22:00｜川井泉豬排 20:30｜天売居酒屋 23:00｜和菜居酒屋 22:30",[["KINGBEAR",S+"iaJ55FNoBWCx68GVA"],["川井泉",S+"T3EFT8EhtAviwewT7"],["天売",S+"ivvLt6iAkdUMxw3t8"],["おりべ",S+"WZsMTk7eWowvyu1N9"]]],
 ["晚餐後","飯店附近便利商店","Seicomart、LAWSON、7-Eleven",[["Seicomart",S+"Lec4UziGRRpLKEhNA"],["LAWSON",S+"r8XVRUUBGJVRCVN38"],["7-Eleven",S+"tqx2NNbqc9KDtiY4A"]]]]},
 {n:"D2",d:"12/5 六",t:"瀑布換房日",s:"日出 06:49｜日落 15:55",i:[
@@ -125,18 +126,18 @@ var days=[
 ["20:45","聖代時光：小噗生日大派對","薄野喫茶 02:00 打烊｜SABO 01:00 打烊｜週二公休，D3 週日有開",[["薄野喫茶",S+"FnAcPVBoGHmty5Jc7"],["SABO",S+"PCSKkfo5dMuJPbXA9"]]],
 ["之後","入住 Hotel Classe Stay Sapporo","超市 MY BASKET 23:00 打烊",[["Classe Stay",S+"tcydiDvZC3Kdif4K8"],["MY BASKET",S+"2tDNEtBqpRgKpwmn7"],["Seicomart",S+"aTtpE9sNapJnUpXq5"],["7-Eleven",S+"L5dWSa7cUi567Bkw6"],["LAWSON",S+"eE6QLyfowKsAHUmX8"]]]]},
 {n:"D4",d:"12/7 一",t:"札幌自由日",s:"日出 06:52｜日落 15:59",i:[
-["08:00","早餐"],
-["09:30","北海道神宮","地鐵約 ¥260、25–30 分；Uber 約 ¥1,500–2,000、10–15 分。備註：神宮茶屋 福餅",[["神宮","Hokkaido Jingu"],["神宮茶屋 福餅",S+"mpHfPoh3BrgPZauJ6"]]],
-["12:00","午餐：漢堡排或湯咖哩","湯咖哩選 SAMA 或 Picante；餐後可去宮越屋珈琲",[["bit better","bit better hamburg Sapporo"],["SAMA",S+"TUPwJR8p6AtNqnvm6"],["Picante",S+"TDZ4yK6ZTdWw1eUW6"],["宮越屋珈琲",S+"eQH19p8Lm4CLxyKLA"]]],
-["13:30","聖誕市集＋大通公園","",[["大通公園","Odori Park Sapporo Christmas Market"]]],
+["09:00","早餐"],
+["10:30","北海道神宮","地鐵約 ¥260、25–30 分；Uber 約 ¥1,500–2,000、10–15 分。備註：神宮茶屋 福餅",[["神宮","Hokkaido Jingu"],["神宮茶屋 福餅",S+"mpHfPoh3BrgPZauJ6"]]],
+["12:30","午餐：漢堡排或湯咖哩","湯咖哩選 SAMA 或 Picante；餐後可去宮越屋珈琲",[["bit better","bit better hamburg Sapporo"],["SAMA",S+"TUPwJR8p6AtNqnvm6"],["Picante",S+"TDZ4yK6ZTdWw1eUW6"],["宮越屋珈琲",S+"eQH19p8Lm4CLxyKLA"]]],
+["14:00","聖誕市集＋大通公園","",[["大通公園","Odori Park Sapporo Christmas Market"]]],
 ["15:30","札幌電視塔看日落","表上日落 15:59，建議 15:30 前上塔",[["電視塔","Sapporo TV Tower"]]],
 ["16:30","狸小路＆PARCO（4 丁目）","Beams、UT 做熊衣服、根室花丸、inZONE、FreshAir 黑膠（週二、三公休）",[["狸小路","Tanukikoji Shopping Street"],["PARCO","Sapporo PARCO"],["inZONE",S+"vqfh95ipnVNka1Mq6"],["FreshAir 黑膠",S+"7vyWqnswvfwZdnvf9"]]],
 ["19:30","晚餐：GOSUKE 和牛壽喜燒（已訂位）","",[["GOSUKE","GOSUKE Sukiyaki Sapporo"]]],["晚餐後","飯店附近便利商店","MY BASKET 超市 23:00 打烊；Seicomart 比較遠",[["MY BASKET",S+"2tDNEtBqpRgKpwmn7"],["Seicomart",S+"aTtpE9sNapJnUpXq5"],["LAWSON",S+"eE6QLyfowKsAHUmX8"],["7-Eleven",S+"L5dWSa7cUi567Bkw6"]]]]},
 {n:"D5",d:"12/8 二",t:"野口勇日",s:"日出 06:53｜日落 15:59",i:[
-["08:00","早餐"],
-["09:00","前往莫埃來沼公園","地鐵＋巴士約 ¥500–600、50–60 分；Uber 約 ¥3,000–3,800、25–30 分"],
-["10:00","莫埃來沼公園＋玻璃金字塔","野口勇商品多半缺貨",[["公園","Moerenuma Park"],["玻璃金字塔","Moerenuma Park Glass Pyramid"]]],
-["14:30","札幌車站＋地下街","根室花丸、茅乃舍、FREAK’S STORE、北海道四季名產店",[["札幌車站","Sapporo Station Stellar Place"]]],
+["09:00","早餐"],
+["10:00","前往莫埃來沼公園","地鐵＋巴士約 ¥500–600、50–60 分；Uber 約 ¥3,000–3,800、25–30 分"],
+["11:00","莫埃來沼公園＋玻璃金字塔","野口勇商品多半缺貨",[["公園","Moerenuma Park"],["玻璃金字塔","Moerenuma Park Glass Pyramid"]]],
+["15:00","札幌車站＋地下街","根室花丸、茅乃舍、FREAK’S STORE、北海道四季名產店",[["札幌車站","Sapporo Station Stellar Place"]]],
 ["17:00","聖誕市集"],
 ["18:00","晚餐：根室花丸（車站店或狸小路店）","",[["車站店","Nemuro Hanamaru Sapporo Station"],["狸小路店",S+"1s2gJrWQXj1BC4MR8"]]],
 ["20:00","Modern Jazz Jamaica","營業到 23:30",[["Jamaica",S+"JkmmcdvHaMSi7Lse8"]]]]},
@@ -145,7 +146,7 @@ var days=[
 ["08:00","早餐、退房"],
 ["待定","公司包車前往新千歲機場","約 50–60 分，出發時間待公司確認"],
 ["11:00","報到、託運、午餐"],
-["14:00","FD243 CTS → TPE","17:55 抵達（表上時間）"]]}];
+["14:00","FD243 CTS 14:00 → TPE 17:55","起飛與抵達時間為表上時間"]]}];
 var trans=[
 ["D1","新千歲機場 → 旭川","公司包車","含在公司行程","約 2.5 小時"],
 ["D1","AEON → Workman","叫車","約 NTD 300","約 10 分"],
@@ -180,19 +181,20 @@ ill.push(ill[0]);
 var pack=[[`證件、錢與電子設備`,[`護照`,`漫遊申請`,[`Visit Japan Web 登入與 QR Code 離線截圖`,`https://www.vjw.digital.go.jp/`],`日圓現鈔`,`信用卡`,`行動電源（不可託運）`,`充電線`,`充電頭／轉接頭`]],[`隨身包`,[`糧食`,`水瓶`,`暖暖包`,`口罩`,`購物袋`,`折疊傘`,`隨身面紙`,`濕紙巾`,`護手霜`,`護唇膏`]],[`衣物`,[`發熱衣`,`發熱褲`,`毛衣`,`羽絨衣`,`長褲`,`拖鞋`,`襪子`,`毛帽`,`圍巾`,`手套`]],[`保養日用`,[`夾鏈袋＆保冷袋`,`吹風機`,`腸胃藥、感冒／喉嚨舒緩備藥、OK 繃`,`化妝品`,`保濕精華`,`保濕乳霜`,`牙刷與牙膏`,`洗面乳`,`卸妝`,`沐浴乳`,`洗髮精`,`潤髮乳`,`免沖洗護髮`,`髮油`,`梳子`,`衛生棉或護墊`]]];
 var AD=`適用：7-11、全家、LAWSON、唐吉訶德、Bic Camera、Yodobashi、三越、高島屋、永旺 AEON`;
 var cards=[[`❗ 重要備注！iPhone 結帳必看`,[`結帳時請說「Credit Card（クレジットカード）」或「Touch 感應（タッチ決済）」，直接用 iPhone 感應刷卡機。`,`❌ 千萬不要說「QUICPay」：2026 年官方規定 Apple Pay 加碼活動「不適用 QUICPay 交易」。`]],[`🔶 JCB 優惠`,[`札幌三越、丸井今井（札幌本店大通館、函館店）`,`滿 ¥50,000 回饋 20%，上限 ¥10,000。`]],[`🐟 魚的卡`,[`札幌三越／丸井今井滿 ¥50,000 ➔ 刷吉鶴`,`指定店家（> NT$100）➔ 吉鶴綁 Google Pay（5%）<br>`+AD,`單筆滿 NT$1,000 ➔ 富邦 J（6% 要登錄；保底 3%）`,`所有實體店家 1 ➔ 玉山 Unicard（4.5%，要滿 NT$15,000，切「UP選」）`,`所有實體店家 2 ➔ CUBE 或台新（均 3.3%）`],[`12/4：CUBE「趣旅行」／台新「玩旅刷」／玉山「UP選」`,`12/15：登錄吉鶴卡 `+A(ub,`登錄頁`),`12/20 16:00：搶登錄富邦 J 卡 6%。App【Fubon+台北富邦行動銀行】註冊／登錄會員後，點【優惠】>>【活動登錄】；或 `+A(fb,`網銀登錄`)]],[`🔶 REN 的卡`,[`札幌三越／丸井今井 ➔ 刷魚的吉鶴`,`日本超商（7-11／全家／LAWSON）➔ 吉鶴卡（7%）`,`所有實體店家 1 ➔ uniopen（8%，上限 NT$6,250）`,`所有實體店家 2 ➔ 大戶卡（4.5%，上限 NT$16,000）`,`所有實體店家 3 ➔ 吉鶴卡（4%，上限 NT$40,000）`],[`12/1：登錄吉鶴卡 `+A(ub,`登錄頁`)]],[`🔶 PO 的卡`,[`札幌三越／丸井今井 ➔ 刷魚的吉鶴`,`指定店家（單筆滿 NT$100）➔ 吉鶴綁 Apple Pay（5%），要登錄！<br>`+AD,`單筆滿 NT$1,000 ➔ 富邦 J（6% 要搶登錄！沒搶是 3%）`,`所有實體店家 1 ➔ 中信 uniopen（8%，上限 NT$6,250）`,`所有實體店家 2 ➔ 台新玫瑰卡（3.3% 無上限）`],[`出發前：台新玫瑰卡切換「玩旅刷」`,`12/20 16:00：搶登錄富邦 J 卡（6%），步驟同上 `+A(fb,`網銀登錄`),`登錄吉鶴卡：`+A(ub,`登錄頁`)]],[`❌ 出國不用帶這兩張`,[`聯邦幸福 M 卡：留著台灣訂房／買機票刷（指定旅遊 6%，上限 NT$5,000），日本當地刷輸台新。`,`匯豐匯鑽卡：日本實體店面只有 1%（倒賠手續費），直接放家裡。`]]];
+function lst2(a,t){var h=lst(a);return t&&h?`<details class='dt'><summary>${t}</summary>${h}</details>`:h}
 function li(t){return `<li>${t}</li>`}
 function vCard(){return `<h2 class='sec'>信用卡優惠參考</h2>`+cards.map(function(c,i){return `<div class='card${i===0?' warn':''}'><h3>${c[0]}</h3><ul class='cl'>${c[1].map(li).join(``)}</ul>`+(c[2]?`<h3 class='rm'>⏰ 設定與登錄提醒</h3><ul class='cl'>${c[2].map(li).join(``)}</ul>`:``)+`</div>`}).join(``)}
 function href(q){return q.indexOf("http")===0?q:D+encodeURIComponent(q)}
 function maps(a){return a?'<div class="maps">'+a.map(function(m){return '<a class="btn go" target="_blank" rel="noopener" href="'+href(m[1])+'">'+esc(m[0])+'</a>'}).join("")+'</div>':""}
 function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function vDay(){var x=days[day];return '<div class="chips">'+days.map(function(d,i){return '<button class="chip" data-d="'+i+'" aria-pressed="'+(i===day)+'"><b>'+d.n+'</b><small>'+d.d+'</small></button>'}).join("")+'</div><div class="dayhead">'+ill[day]+'<h2>'+x.n+"　"+x.t+'</h2><p>'+x.d+"　"+x.s+'</p></div><ul class="tl">'+x.i.map(function(r){var pt=r[1].indexOf('小噗')>=0;return '<li><div class="tm">'+r[0]+'</div><div class="box'+(pt?' party':'')+'">'+(pt?cake:'')+'<h3>'+esc(r[1])+'</h3>'+(r[2]?'<p>'+esc(r[2])+'</p>':'')+maps(r[3])+lst(r[4])+'</div></li>'}).join("")+'</ul>'}
+function vDay(){var x=days[day];return '<div class="chips">'+days.map(function(d,i){return '<button class="chip" data-d="'+i+'" aria-pressed="'+(i===day)+'"><b>'+d.n+'</b><small>'+d.d+'</small></button>'}).join("")+'</div><div class="dayhead">'+ill[day]+'<h2>'+x.n+"　"+x.t+'</h2><p>'+x.d+"　"+x.s+'</p></div><ul class="tl">'+x.i.map(function(r){var pt=r[1].indexOf('小噗')>=0;return '<li><div class="tm">'+r[0]+'</div><div class="box'+(pt?' party':'')+'">'+(pt?cake:'')+'<h3>'+esc(r[1])+'</h3>'+(r[2]?'<p>'+esc(r[2])+'</p>':'')+maps(r[3])+lst2(r[4],r[5])+'</div></li>'}).join("")+'</ul>'}
 function vTrans(){return '<h2 class="sec">交通</h2>'+trans.map(function(r){return '<div class="card"><h3>'+r[0]+"　"+esc(r[1])+'</h3><p>'+r[2]+'</p><div class="row"><span>'+r[4]+'</span><span>'+r[3]+'</span></div></div>'}).join("")+'<p class="note">車資為約略值，出發前請用官方資訊核對。</p>'}
 function vHotel(){return '<h2 class="sec">住宿</h2>'+hotels.map(function(h,i){return '<div class="card"><p>'+h[0]+'</p><h3>'+h[1]+'</h3><p>'+esc(h[2])+'</p><div class="maps"><a class="btn go" target="_blank" rel="noopener" href="'+h[3]+'">導航</a><button class="btn" data-c="'+i+'">複製地址</button></div></div>'}).join("")+'<p class="note">check-in／check-out 時間、訂房編號、早餐是否含：待補。</p>'}
 function vPack(){var n=0;return '<h2 class="sec">行李清單</h2>'+pack.map(function(g,gi){return '<div class="card"><h3>'+g[0]+'</h3>'+g[1].map(function(t,ti){var k="p"+gi+"_"+ti;return '<label class="ck"><input type="checkbox" data-k="'+k+'"'+(ld(k)==="1"?" checked":"")+'><span>'+(t.push?'<a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a>':t)+'</span></label>'}).join("")+'</div>'}).join("")}
 function vBud(){var lo=0,hi=0;bud.forEach(function(b){lo+=+b[1];hi+=+b[2]});return '<h2 class="sec">預算估算</h2><div class="tot"><div>自由行交通（日圓）</div><b>¥'+lo.toLocaleString()+" – ¥"+hi.toLocaleString()+'</b></div>'+bud.map(function(b){return '<div class="card"><h3>'+b[0]+'</h3><div class="row"><span>低：地鐵／巴士，高：Uber</span><span>¥'+(+b[1]).toLocaleString()+"–"+(+b[2]).toLocaleString()+'</span></div></div>'}).join("")+'<div class="card"><h3>防水防滑雪鞋</h3><div class="row"><span>Workman 到 ABC MART</span><span>NTD 500–4,000</span></div></div><p class="note">機票、包車、住宿、餐飲尚未提供金額，之後補上會一起加總。</p>'}
 function draw(){var v={d:vDay,t:vTrans,h:vHotel,p:vPack,b:vCard}[tab]();app.innerHTML=v;
-nav.innerHTML=[["d","📅","行程"],["t","🚆","交通"],["h","🏨","住宿"],["p","🎒","行李"],["b","💳","信用卡"]].map(function(x){return '<button data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':"")+'><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")}
+nav.innerHTML=[["d","📅","行程"],["b","💳","信用卡"],["t","🚆","交通"],["h","🏨","住宿"],["p","🎒","行李"]].map(function(x){return '<button data-t="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':"")+'><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-t],[data-d],[data-c]");if(!b)return;
 if(b.dataset.t){tab=b.dataset.t;draw();window.scrollTo(0,0)}
 else if(b.dataset.d){day=+b.dataset.d;draw();window.scrollTo(0,0)}
